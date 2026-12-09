@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">CSC 317 · SYSTEM ANALYSIS AND DESIGN</p>
+      <h1>Student Management System</h1>
+      <p class="subtitle">A simple web app for keeping student records.</p>
+    </div>
+    <span class="pill">Demo project</span>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Student statistics">
+      <article><span>Total students</span><strong id="totalCount">0</strong></article>
+      <article><span>Male students</span><strong id="maleCount">0</strong></article>
+      <article><span>Female students</span><strong id="femaleCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2>Add a student</h2>
+      <form id="studentForm">
+        <label>Full name<input id="fullName" required maxlength="80" placeholder="e.g. Ada Okafor"></label>
+        <label>Registration number<input id="regNo" required maxlength="30" placeholder="e.g. TU/IT/001"></label>
+        <label>Department<input id="department" required maxlength="60" placeholder="e.g. Information Technology"></label>
+        <label>Gender
+          <select id="gender" required>
+            <option value="">Choose gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+          </select>
+        </label>
+        <button type="submit">Add student</button>
+      </form>
+      <p id="formMessage" class="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="table-heading">
+        <div><h2>Student records</h2><p class="muted">Search, review, or remove a record.</p></div>
+        <input id="searchInput" class="search" type="search" placeholder="Search students..." aria-label="Search students">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Registration no.</th><th>Department</th><th>Gender</th><th>Action</th></tr></thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" class="empty">No students added yet. Use the form above to add a record.</p>
+    </section>
+
+    <footer>Student Management System · Created as a learning project for CSC 317.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
